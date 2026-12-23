@@ -44,7 +44,11 @@ for app in "$build"/bin/lesson_*; do
     if [[ "$needs_opengl" == *" $name "* ]]; then
         backend=
     fi
-    TUTORIAL_SCREENSHOT="$raw" QT_QUICK_BACKEND="$backend" \
+    theme=Light
+    if [[ "$name" == "23_themes" ]]; then
+        theme=Dracula
+    fi
+    TUTORIAL_THEME="$theme" TUTORIAL_SCREENSHOT="$raw" QT_QUICK_BACKEND="$backend" \
         xvfb-run -a -s "-screen 0 1280x800x24" "$app"
     # Remove all metadata from the image.
     if command -v magick > /dev/null; then
@@ -55,6 +59,25 @@ for app in "$build"/bin/lesson_*; do
     rm -f "$raw"
     echo "wrote docs/screenshots/$name.png"
 done
+
+# Lesson 23: one picture with every theme.
+if [[ -x "$build/bin/lesson_23_themes" ]] && command -v magick > /dev/null; then
+    theme_dir=$(mktemp -d)
+    montage_args=()
+    index=0
+    for theme in "Light" "Dark" "Violet" "Green" "Dracula" "Nord" "Solarized Light" "Solarized Dark" \
+                 "Monokai" "Ocean" "Sunset" "Rose" "Amber" "Mint" "High contrast"; do
+        file="$theme_dir/$index.png"
+        index=$((index + 1))
+        TUTORIAL_THEME="$theme" TUTORIAL_SCREENSHOT="$file" QT_QUICK_BACKEND=software \
+            xvfb-run -a -s "-screen 0 1280x800x24" "$build/bin/lesson_23_themes"
+        montage_args+=(-label "$theme" "$file")
+    done
+    magick montage -background '#f6f8fa' -fill '#24292f' -pointsize 15 -tile 4x \
+        -geometry 330x250+10+10 "${montage_args[@]}" -depth 8 -strip "$out/themes_gallery.png"
+    rm -rf "$theme_dir"
+    echo "wrote docs/screenshots/themes_gallery.png"
+fi
 
 # One picture with all lessons for the README.
 if command -v magick > /dev/null; then

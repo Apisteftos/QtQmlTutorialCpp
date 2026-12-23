@@ -13,6 +13,7 @@ short program, a test and a text that explains it.
 - Threads with `std::jthread` and stop tokens, async tasks, and finding bugs with
   AddressSanitizer and ThreadSanitizer.
 - A real-time chart fed by a producer thread, local networking and a REST client.
+- Themes: 15 color themes (Light, Dark, Violet, Green, Dracula and more) that switch at run time.
 
 All user interfaces use QML. No Qt Widgets, no third-party libraries, and only Qt modules
 that are available under the LGPLv3.
@@ -78,6 +79,7 @@ other, so you can read them in any order. Code that several lessons share is in 
 | 20 | Local networking | [local_networking_example.md](lessons/20_local_networking/local_networking_example.md) |
 | 21 | REST client | [rest_client_example.md](lessons/21_rest_client/rest_client_example.md) |
 | 22 | Dashboard app | [dashboard_example.md](lessons/22_dashboard/dashboard_example.md) |
+| 23 | Themes | [themes_example.md](lessons/23_themes/themes_example.md) |
 
 Lesson 19 and lesson 22 run threads in soft real time on a desktop system. They measure what
 they lose and promise nothing more.
@@ -90,7 +92,7 @@ libraries it needs. See [docs/PACKAGING.md](docs/PACKAGING.md).
 ## Add a lesson
 
 ```bash
-scripts/new_lesson.sh 23 my_topic
+scripts/new_lesson.sh 24 my_topic
 ```
 
 This creates a lesson that builds and passes a test. Run CMake again and the lesson is part

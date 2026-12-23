@@ -133,7 +133,7 @@ it. See [PACKAGING.md](PACKAGING.md).
 ## Add a lesson
 
 ```bash
-scripts/new_lesson.sh 23 my_topic
+scripts/new_lesson.sh 24 my_topic
 cmake --preset debug
 cmake --build --preset debug
 ctest --preset debug
