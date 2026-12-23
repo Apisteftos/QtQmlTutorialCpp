@@ -55,3 +55,10 @@ for app in "$build"/bin/lesson_*; do
     rm -f "$raw"
     echo "wrote docs/screenshots/$name.png"
 done
+
+# One picture with all lessons for the README.
+if command -v magick > /dev/null; then
+    (cd "$out" && magick montage -background '#f6f8fa' -fill '#24292f' -pointsize 15 -tile 4x \
+        -geometry 330x250+10+10 -label '%t' [0-9][0-9]_*.png -depth 8 -strip overview.png)
+    echo "wrote docs/screenshots/overview.png"
+fi

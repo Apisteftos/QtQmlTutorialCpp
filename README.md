@@ -19,30 +19,9 @@ that are available under the LGPLv3.
 
 ## Screenshots
 
-| Lesson | Screenshot |
-| --- | --- |
-| 01 First window | <img src="docs/screenshots/01_first_window.png" width="420" alt="First window"> |
-| 02 Properties and bindings | <img src="docs/screenshots/02_properties_and_bindings.png" width="420" alt="Properties and bindings"> |
-| 03 Layouts and controls | <img src="docs/screenshots/03_layouts_and_controls.png" width="420" alt="Layouts and controls"> |
-| 04 Navigation and dialogs | <img src="docs/screenshots/04_navigation_and_dialogs.png" width="420" alt="Navigation and dialogs"> |
-| 05 States and animations | <img src="docs/screenshots/05_states_and_animations.png" width="420" alt="States and animations"> |
-| 06 Custom drawing | <img src="docs/screenshots/06_custom_drawing.png" width="420" alt="Custom drawing"> |
-| 07 Keyboard and accessibility | <img src="docs/screenshots/07_keyboard_and_accessibility.png" width="420" alt="Keyboard and accessibility"> |
-| 08 Translations | <img src="docs/screenshots/08_translations.png" width="420" alt="Translations"> |
-| 09 The C++ / QML bridge | <img src="docs/screenshots/09_cpp_qml_bridge.png" width="420" alt="The C++ / QML bridge"> |
-| 10 Models and views | <img src="docs/screenshots/10_models_and_views.png" width="420" alt="Models and views"> |
-| 11 MVC and MVVM | <img src="docs/screenshots/11_mvc_and_mvvm.png" width="420" alt="MVC and MVVM"> |
-| 12 QML modules and components | <img src="docs/screenshots/12_qml_modules_and_components.png" width="420" alt="QML modules and components"> |
-| 13 Plugins | <img src="docs/screenshots/13_plugins.png" width="420" alt="Plugins"> |
-| 14 Saving data | <img src="docs/screenshots/14_saving_data.png" width="420" alt="Saving data"> |
-| 15 Logging and debugging | <img src="docs/screenshots/15_logging_and_debugging.png" width="420" alt="Logging and debugging"> |
-| 16 Threads and stop tokens | <img src="docs/screenshots/16_threads_and_stop_tokens.png" width="420" alt="Threads and stop tokens"> |
-| 17 Async tasks | <img src="docs/screenshots/17_async_tasks.png" width="420" alt="Async tasks"> |
-| 18 Sanitizers | <img src="docs/screenshots/18_sanitizers.png" width="420" alt="Sanitizers"> |
-| 19 Real-time chart | <img src="docs/screenshots/19_realtime_chart.png" width="420" alt="Real-time chart"> |
-| 20 Local networking | <img src="docs/screenshots/20_local_networking.png" width="420" alt="Local networking"> |
-| 21 REST client | <img src="docs/screenshots/21_rest_client.png" width="420" alt="REST client"> |
-| 22 Dashboard app | <img src="docs/screenshots/22_dashboard.png" width="420" alt="Dashboard app"> |
+![All lessons](docs/screenshots/overview.png)
+
+Every lesson also has its own screenshot in `docs/screenshots`.
 
 ## Requirements
 
