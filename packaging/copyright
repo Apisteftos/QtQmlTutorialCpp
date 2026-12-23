@@ -1,0 +1,21 @@
+Format: https://www.debian.org/doc/packaging-manuals/copyright-format/1.0/
+Upstream-Name: QtQmlTutorialCpp
+Comment: This file is a short summary. The full texts are in the files of the
+ same folder: LICENSE.MIT, LICENSE.LGPL-3, LICENSE.GPL-3 and
+ THIRD_PARTY_NOTICES.txt, which also say where the source code of Qt is.
+
+Files: bin/lesson_22_dashboard
+Copyright: 2026 Apisteftos
+License: MIT
+ See LICENSE.MIT in this folder.
+
+Files: lib/libQt6* plugins/* qml/Qt*
+Copyright: The Qt Company Ltd. and other contributors
+License: LGPL-3
+ Qt 6.8.3, unmodified. See LICENSE.LGPL-3 and LICENSE.GPL-3 in this folder.
+ Source code: https://download.qt.io/archive/qt/6.8/6.8.3/
+
+Files: lib/libicu*
+Copyright: Unicode, Inc. and others
+License: ICU
+ ICU 4C 73. See THIRD_PARTY_NOTICES.txt in this folder.

@@ -1,0 +1,14 @@
+build/
+build-*/
+cmake-build-*/
+*.user
+*.user.*
+CMakeUserPresets.json
+.qtcreator/
+.env
+.cache/
+.vscode/
+.idea/
+compile_commands.json
+*.deb
+*.autosave

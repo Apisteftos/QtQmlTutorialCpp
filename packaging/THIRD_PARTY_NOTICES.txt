@@ -1,0 +1,71 @@
+Third-party notices for the package qtqml-tutorial-dashboard
+=============================================================
+
+This package contains the dashboard app of the QtQmlTutorialCpp tutorial
+(lesson 22) and the parts of Qt 6.8.3 that the app needs to run.
+
+
+1. The app
+----------
+
+The code of the app is under the MIT license. See LICENSE.MIT.
+The MIT license covers only the code of this repository. It does not cover Qt.
+
+
+2. Qt 6.8.3
+-----------
+
+Qt is a separate work with its own licenses. The Qt libraries in this package
+are the unmodified shared libraries of the Qt 6.8.3 open source distribution
+of The Qt Company. They are used under the GNU Lesser General Public License
+version 3 (LGPLv3). The text of the LGPLv3 is in LICENSE.LGPL-3. The LGPLv3
+refers to the GNU General Public License version 3, which is in LICENSE.GPL-3.
+
+The Qt modules in this package (folder lib) are:
+
+  Qt Core, Qt DBus, Qt Gui, Qt Network, Qt OpenGL, Qt Qml, Qt Quick,
+  Qt Quick Controls, Qt Quick Layouts, Qt Quick Shapes, Qt Quick Templates,
+  Qt Quick 3D Utilities (a dependency of Qt Quick), Qt Svg and the
+  Qt XCB platform plugin support library.
+
+The folders plugins and qml contain the plugins and QML modules of these Qt
+modules that the app uses.
+
+Your rights under the LGPLv3:
+
+  * The Qt libraries are shared libraries. The app is linked to them
+    dynamically and finds them in the folder lib, next to the folder bin.
+    You may replace them with a version that you built yourself from the Qt
+    source code, as long as it is compatible, and run the app with it.
+  * The source code of Qt 6.8.3 is available from
+        https://download.qt.io/archive/qt/6.8/6.8.3/
+    and from
+        https://code.qt.io/
+  * Qt was not modified for this package.
+
+Information about Qt licensing:
+        https://www.qt.io/licensing/
+        https://doc.qt.io/qt-6/licenses-used-in-qt.html
+
+
+3. Code inside Qt and next to Qt
+--------------------------------
+
+Qt contains code of other projects, each with its own license. The page
+"Licenses Used in Qt" (see above) lists them. This package also contains:
+
+  * ICU 4C version 73 (the files libicudata, libicui18n and libicuuc in the
+    folder lib). ICU 73 is under the ICU License, a permissive MIT-style license, which allows
+    free use and distribution when the copyright and permission notice of
+    ICU is kept. See https://icu.unicode.org/ and
+    https://www.unicode.org/license.txt
+
+The package does not contain the libraries of the operating system (such as
+the C library or the X11 libraries). The package manager installs them from
+your distribution, as the Depends field of the package says.
+
+
+4. No warranty
+--------------
+
+All of this software is provided "as is", without warranty of any kind.
