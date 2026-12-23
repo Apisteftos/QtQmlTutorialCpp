@@ -41,6 +41,10 @@ for file in bin/lesson_22_dashboard bin/qt.conf share/doc/qtqml-tutorial-dashboa
             share/doc/qtqml-tutorial-dashboard/THIRD_PARTY_NOTICES.txt share/doc/qtqml-tutorial-dashboard/copyright; do
     [[ -e "$app/$file" ]] || { echo "Missing in the package: $file" >&2; exit 1; }
 done
+notices=$app/share/doc/qtqml-tutorial-dashboard/THIRD_PARTY_NOTICES.txt
+for word in "HarfBuzz" "libpng" "PCRE2" "libjpeg-turbo" "libwebp" "ICU 4C version 73.2" "release-73-2"; do
+    grep -q "$word" "$notices" || { echo "THIRD_PARTY_NOTICES.txt does not mention: $word" >&2; exit 1; }
+done
 if grep -rIl "$CMAKE_PREFIX_PATH" "$app/bin" "$app/qml" 2>/dev/null | grep -q .; then
     echo "The package contains the path of the Qt installation" >&2
     exit 1

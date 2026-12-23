@@ -51,7 +51,7 @@ The Qt modules used here are available under the LGPLv3, and the package follows
 
 - Qt is used as **shared libraries** and is not modified. A user can replace the libraries in `lib/` with a compatible build of Qt.
 - The package carries `LICENSE.LGPL-3` and `LICENSE.GPL-3` (copied from `/usr/share/common-licenses` of the build computer), `LICENSE.MIT`, a `copyright` file
-  and `THIRD_PARTY_NOTICES.txt`. The last one says which Qt modules are inside, where the source code of Qt 6.8.3 is, and names ICU, which Qt brings along.
+  and `THIRD_PARTY_NOTICES.txt`. The last one says which Qt modules are inside and where the source code of Qt 6.8.3 is. It also lists the third-party code that is inside the Qt libraries (HarfBuzz, libpng, PCRE2, libjpeg-turbo, libtiff, libwebp and more) and ICU, with the copyright notice and the license text of each. The notices were taken from the Qt 6.8.3 source code (the files `qt_attribution.json`) and checked against the libraries in the package. Code that Qt takes from the system, such as FreeType and zlib, is not in the package and is not listed.
 - No module that is only under the GPL or a commercial license is used. Charts are drawn with our own Qt Quick item.
 
 This is the work of a developer and not legal advice. Anyone who publishes a package should read the license texts and the

@@ -65,7 +65,11 @@ scan() {  # scan <label> <regex> <grep options...>
     [[ -z "$hits" ]] || report "$label in files" "$hits"
 }
 
-hits=$(grep -InE "$email" -- "${text_files[@]}" 2> /dev/null | grep -v "noreply" || true)
+# The notices of third-party code keep the e-mail addresses of the original authors,
+# because the licenses require the copyright notices to stay as they are. Only this
+# one file is allowed to have them.
+hits=$(grep -InE "$email" -- "${text_files[@]}" 2> /dev/null | grep -v "noreply" \
+    | grep -v '^packaging/THIRD_PARTY_NOTICES\.txt:' || true)
 [[ -z "$hits" ]] || report "e-mail address in files" "$hits"
 
 hits=$(grep -InE "$ip" -- "${text_files[@]}" 2> /dev/null | grep -vE '(^|[^0-9.])127\.0\.0\.1(\.?([^0-9.]|$))' || true)
@@ -73,7 +77,12 @@ hits=$(grep -InE "$ip" -- "${text_files[@]}" 2> /dev/null | grep -vE '(^|[^0-9.]
 
 scan "home path" "$paths"
 scan "token, password or key" "$secrets" -i
-scan "forbidden word" "$forbidden" -i
+# The ICU license text in the notices file says "generated with" in a description of
+# a word list. That is the text of the license and stays as it is. The other forbidden
+# words are still checked in that file.
+hits=$(grep -InEi -e "$forbidden" -- "${text_files[@]}" 2> /dev/null \
+    | grep -vE '^packaging/THIRD_PARTY_NOTICES\.txt:[0-9]+:.*[Gg]enerated with an iterative' || true)
+[[ -z "$hits" ]] || report "forbidden word in files" "$hits"
 [[ -z "$personal_regex" ]] || scan "personal value of this machine" "$personal_regex" -i
 
 # --- history ----------------------------------------------------------------
